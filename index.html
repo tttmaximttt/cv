@@ -122,6 +122,7 @@ section[hidden]{display:none}
                 <div>Loading KAFKA.DRV ....... OK</div>
                 <div>Mounting PGVECTOR on D: . OK</div>
                 <div>Starting MCP.EXE ........ OK</div>
+                <div>Spawning AGENTS.SYS ..... 4 AGENTS, 1 HUMAN IN CHARGE</div>
                 <div>Traffic ................. 200M REQ/DAY, NOT SWEATING</div>
                 <div id="coffee-line">Coffee level ............ CRITICAL — continuing anyway</div>
               </div>
@@ -132,6 +133,7 @@ section[hidden]{display:none}
           <section data-view="help" hidden>
             <div class="pre">Available commands:
   ABOUT     who is this guy
+  AI        agents, RAG, MCP, evals (the shiny part)
   SKILLS    tech stack (TREE /F)
   PROJECTS  DIR of things I built
   WORK      experience log (10+ years)
@@ -154,6 +156,40 @@ section[hidden]{display:none}
             </div>
           </section>
 
+          <section data-view="ai" hidden>
+            <div class="stack-lg">
+              <div class="title">AI.EXE /VERBOSE</div>
+              <div class="stack" style="gap:2px">
+                <div>Loading neural net ...... 1 HUMAN, CAFFEINATED</div>
+                <div>Spawning agents ......... ARCHITECT, DEV, REVIEWER, QA</div>
+                <div>Human oversight ......... ENABLED (non-negotiable)</div>
+              </div>
+              <div class="stack">
+                <div class="dim">REM Production, at [NDA] (iGaming), 2021 – now</div>
+                <div>* Team delivery went from ~1 epic a month to 1–2 epics a sprint with AI-driven, spec-driven development.</div>
+                <div>* Orchestrates specialized agents (Claude Code, OMC, custom agent runtimes) for architecture, development, review and QA.</div>
+                <div>* Commercial AI backend services in Python, FastAPI and Pydantic, wired into app logs, metrics and internal APIs.</div>
+                <div>* Hybrid RAG: PostgreSQL/pgvector + BM25 + embeddings, reranking and source attribution. Confluence plugged in through MCP.</div>
+                <div>* Sole engineer on AI business-process automation: support agents that read logs and code, then file the tickets themselves.</div>
+                <div>* LLM eval pipelines for retrieval and answer quality, latency, tokens and cost. Benchmarks Hugging Face / vLLM inference: quantization, GPU memory, throughput.</div>
+              </div>
+              <div class="pre"><span class="dim">TYPE C:\AI\CONFIG.SYS</span>
+DEVICE=AGENTS.SYS    LangChain, LangGraph, Mastra, Claude Code, OMC
+DEVICE=LLM.DRV       OpenAI API, Anthropic, Hugging Face, Ollama, vLLM
+DEVICE=RAG.SYS       pgvector, HNSW, BM25, RRF, cross-encoder rerank
+DEVICE=CONTEXT.DRV   MCP, FastMCP, custom MCP servers
+DEVICE=EVALS.SYS     Langfuse, LangSmith, Ragas, OpenTelemetry
+SHELL=PYTHON.EXE     FastAPI, Pydantic · TypeScript, NestJS, Redis</div>
+              <div class="stack">
+                <div class="dim">REM Lab notes (measured, not vibes)</div>
+                <div><a href="https://github.com/tttmaximttt/simple-rag" target="_blank" rel="noopener">RAG Studio</a>: 66 labeled questions over 4 PDFs. Hybrid search + cross-encoder rerank took Recall@1 from 51.5% (plain vectors) to 84.8%, MRR@10 0.920.</div>
+                <div><a href="https://github.com/tttmaximttt/slop-analyser" target="_blank" rel="noopener">slop-analyser</a>: audited my own Claude Code history. $864 of sessions, 1.2% of written lines were slop, $1.23 wasted. The robots are mostly behaving.</div>
+                <div><a href="https://github.com/tttmaximttt/legacy-necromancer" target="_blank" rel="noopener">Necromancer</a>: a Claude-powered fix loop that boots dead Node repos in Docker on a 150K-token budget. Ships as a CLI, an MCP server and a Claude Code plugin.</div>
+              </div>
+              <div class="dim">No GPUs were harmed. Several were warmed. Type PROJECTS for more.</div>
+            </div>
+          </section>
+
           <section data-view="skills" hidden>
             <div class="title" style="margin-bottom:8px">TREE C:\SKILLS /F /A</div>
             <div class="pre">C:\SKILLS
@@ -164,10 +200,11 @@ section[hidden]{display:none}
 |   +---Kafka · SQS · Kinesis · RabbitMQ · WebSockets
 |   \---PostgreSQL · Redis · MongoDB
 +---AI_LLM
-|   +---AI agents · tool calling · MCP servers
-|   +---RAG · pgvector · hybrid retrieval · reranking
-|   +---LLM evals · structured outputs
-|   \---Hugging Face · vLLM · Bedrock
+|   +---Agents · LangChain · LangGraph · Mastra · Claude Code · OMC
+|   +---Tool calling · MCP · FastMCP · custom MCP servers
+|   +---Hybrid RAG · pgvector · HNSW · BM25 · RRF · reranking
+|   +---Evals · Langfuse · LangSmith · Ragas · OpenTelemetry
+|   \---OpenAI · Anthropic · Bedrock · Hugging Face · Ollama · vLLM
 +---CLOUD
 |   \---AWS (Lambda, EKS, EC2) · Kubernetes · Docker
 \---SELF_HOSTED
@@ -178,9 +215,9 @@ section[hidden]{display:none}
           <section data-view="projects" hidden>
             <div class="stack-lg">
               <div class="title">DIR C:\PROJECTS</div>
-              <div><a href="https://github.com/tttmaximttt/simple-rag" target="_blank" rel="noopener">SIMPLE-RAG.EXE</a>  &lt;DIR&gt;<div class="dim">RAG Studio — my own retrieval-augmented generation playground. Ask your docs things.</div></div>
-              <div><a href="https://github.com/tttmaximttt/slop-analyser" target="_blank" rel="noopener">SLOP-ANALYSER.EXE</a>  &lt;DIR&gt;<div class="dim">Sniffs out AI slop so you don't have to.</div></div>
-              <div><a href="https://github.com/tttmaximttt/legacy-necromancer" target="_blank" rel="noopener">LEGACY-NECROMANCER.EXE</a>  &lt;DIR&gt;<div class="dim">Raises legacy code from the dead. Garlic not included.</div></div>
+              <div><a href="https://github.com/tttmaximttt/simple-rag" target="_blank" rel="noopener">SIMPLE-RAG.EXE</a>  &lt;DIR&gt;<div class="dim">RAG Studio: self-hosted RAG in one docker compose. Hybrid search, RRF, cross-encoder rerank, page-exact citations, an MCP server, and evals with real numbers. Ask your PDFs things.</div></div>
+              <div><a href="https://github.com/tttmaximttt/slop-analyser" target="_blank" rel="noopener">SLOP-ANALYSER.EXE</a>  &lt;DIR&gt;<div class="dim">Reads Claude Code transcripts and bills the AI for every line it wrote and then threw away. CLI + Claude Code plugin with cleaner and reviewer agents.</div></div>
+              <div><a href="https://github.com/tttmaximttt/legacy-necromancer" target="_blank" rel="noopener">LEGACY-NECROMANCER.EXE</a>  &lt;DIR&gt;<div class="dim">Raises dead JS/TS repos in Docker with a Claude-driven fix loop, records how they behave, and plans the upgrade. CLI, MCP server and Claude Code plugin. Garlic not included.</div></div>
               <div>CONFLUENCE-SYNC.BAT  &lt;DIR&gt;<div class="dim">Incremental Confluence → vector DB sync with version-based change detection.</div></div>
               <div class="dim">More on <a href="https://github.com/tttmaximttt" target="_blank" rel="noopener">github.com/tttmaximttt</a></div>
             </div>
@@ -189,7 +226,7 @@ section[hidden]{display:none}
           <section data-view="work" hidden>
             <div class="stack-lg">
               <div class="title">TYPE WORK.LOG</div>
-              <div>2021 – NOW   Senior Backend Engineer &amp; AI/LLM @ [NDA] (iGaming)<div class="dim">Distributed systems at 180M–200M req/day for 650K+ users. Builds LLM agents that navigate codebases, RAG on pgvector, and eval pipelines for quality, latency and cost.</div></div>
+              <div>2021 – NOW   Senior Backend Engineer &amp; AI/LLM @ [NDA] (iGaming)<div class="dim">Distributed systems at 180M–200M req/day for 650K+ users. Took the team from ~1 epic a month to 1–2 epics a sprint with AI-driven development. Builds support agents that read logs and code and file tickets, Hybrid RAG on pgvector, and eval pipelines for quality, latency and cost. Type AI for the long version.</div></div>
               <div>2018 – 2021  Senior Node.js Engineer @ pdfFiller<div class="dim">Microservices in Node.js/TypeScript, helped move from Express to NestJS, RabbitMQ events and real-time WebSockets on AWS EKS.</div></div>
               <div>2016 – 2018  Back-end Developer @ Customertimes Corp<div class="dim">APIs and microservices in Node.js and Go for healthcare logistics, insurance and a social network with GeoJSON maps.</div></div>
               <div>2014 – 2015  Back-end Developer @ EvoPlay<div class="dim">Gaming platform backends, reporting scripts, and a move from Python/Django to Go microservices.</div></div>
@@ -246,7 +283,7 @@ LINKEDIN <a href="https://www.linkedin.com/in/radko-maksym/" target="_blank" rel
   <div class="neck" aria-hidden="true"></div>
   <div class="keyboard">
     <div class="keys" id="keys"></div>
-    <div class="hint">Click a key, press F1–F7 / ESC, or type in the prompt. No mouse was harmed.</div>
+    <div class="hint">Click a key, press F1–F8 / ESC, or type in the prompt. No mouse was harmed.</div>
   </div>
   <div class="footer">© Maksym Radko · Built with 640K of ambition and zero floppies</div>
 </div>
@@ -264,6 +301,7 @@ LINKEDIN <a href="https://www.linkedin.com/in/radko-maksym/" target="_blank" rel
   const ORDER = ['green', 'amber', 'white'];
   const ALIASES = {
     help: 'help', '?': 'help', about: 'about', whoami: 'about',
+    ai: 'ai', 'ai.exe': 'ai', llm: 'ai', rag: 'ai', mcp: 'ai', agents: 'ai',
     skills: 'skills', tree: 'skills', projects: 'projects', dir: 'projects', ls: 'projects',
     work: 'work', experience: 'work', contact: 'contact',
     cls: 'boot', clear: 'boot', hire: 'hire', 'hire maksym': 'hire',
@@ -272,9 +310,9 @@ LINKEDIN <a href="https://www.linkedin.com/in/radko-maksym/" target="_blank" rel
     'sudo hire me': 'sudo', 'sudo hire maksym': 'sudo', 'sudo hire': 'sudo',
   };
   const KEYS = [
-    ['F1', 'HELP', 'help'], ['F2', 'ABOUT', 'about'], ['F3', 'SKILLS', 'skills'],
-    ['F4', 'PROJECTS', 'projects'], ['F5', 'WORK', 'work'], ['F6', 'CONTACT', 'contact'],
-    ['F7', 'COLOR', 'color'], ['ESC', 'CLS', 'cls'],
+    ['F1', 'HELP', 'help'], ['F2', 'ABOUT', 'about'], ['F3', 'AI', 'ai'],
+    ['F4', 'SKILLS', 'skills'], ['F5', 'PROJECTS', 'projects'], ['F6', 'WORK', 'work'],
+    ['F7', 'CONTACT', 'contact'], ['F8', 'COLOR', 'color'], ['ESC', 'CLS', 'cls'],
   ];
   const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
